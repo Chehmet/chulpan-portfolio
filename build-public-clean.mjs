@@ -1,14 +1,14 @@
-import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { constants } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { categories, experience, links, projects, publication, studcampCertificates } from './site/content.js';
+import { categories, experience, githubStats, links, profile, projects, publication, skills, studcampCertificates } from './site/content.js';
 import { buildPages } from './build-pages.mjs';
 
 const project = fileURLToPath(new URL('.', import.meta.url));
 const source = join(await buildPages('portfolio'), 'portfolio');
 const target = join(project, 'docs');
-const read = file => readFile(join(source, file), 'utf8');
+const read = async file => (await readFile(join(source, file), 'utf8')).replaceAll('\r\n', '\n');
 const write = (file, text) => writeFile(join(target, file), text);
 
 function replaceChecked(text, original, replacement) {
@@ -24,7 +24,8 @@ function block(text, startMarker, endMarker) {
 }
 
 for (const dir of ['assets', 'publications', 'editor']) await mkdir(join(target, dir), { recursive: true });
-const copied = ['.nojekyll', 'README.md', 'index.html', 'publications/index.html', 'editor/index.html', 'assets/contours.webp', ...studcampCertificates.map(({ image }) => `assets/${image}`)];
+await rm(join(target, 'assets/contours.webp'), { force: true });
+const copied = ['.nojekyll', 'README.md', 'index.html', 'publications/index.html', 'editor/index.html', 'assets/portrait.jpg', ...studcampCertificates.map(({ image }) => `assets/${image}`)];
 await Promise.all(copied.map(file => copyFile(join(source, file), join(target, file))));
 try {
   await copyFile(join(source, 'publications-data.json'), join(target, 'publications-data.json'), constants.COPYFILE_EXCL);
@@ -73,6 +74,6 @@ const css = (await read('assets/style.css')).split('\n').filter(line => !line.st
 await write('assets/style.css', css);
 
 const publicLinks = { github: links.github, linkedin: links.linkedin, scholar: links.scholar, chapter: links.chapter };
-const data = { categories, experience, links: publicLinks, projects, publication, studcampCertificates };
+const data = { categories, experience, githubStats, links: publicLinks, profile, projects, publication, skills, studcampCertificates };
 await write('assets/content.js', Object.entries(data).map(([key, value]) => `export const ${key} = ${JSON.stringify(value, null, 2)};`).join('\n\n') + '\n');
 console.log(`GitHub Pages: ${target}`);

@@ -19,6 +19,27 @@ export const links = {
   technation: 'https://technation.io/global-talent-visa/',
 };
 
+export const profile = {
+  email: 'chulpanvaliullina@bk.ru',
+  telegram: 'https://t.me/Chehmet',
+  phone: '+79178907008',
+  phoneLabel: '+7 917 890-70-08',
+  vk: '',
+  languages: [t('Russian', 'Русский'), t('English', 'Английский'), t('Tatar', 'Татарский'), t('Turkish', 'Турецкий')],
+};
+
+export const githubStats = {
+  checked: '2026-11-28', publicRepos: 35, sourceRepos: 32, followers: 10, stars: 3,
+  languages: ['Jupyter Notebook', 'JavaScript', 'Python'],
+};
+
+export const skills = [
+  { name: t('ML & NLP', 'ML и NLP'), summary: 'Python · PyTorch · RAG · LLM evaluation', detail: t('Transformers, SentenceTransformers, Haystack, FAISS, Scikit-learn, TensorFlow, Stable Diffusion and Diffusers.', 'Transformers, SentenceTransformers, Haystack, FAISS, Scikit-learn, TensorFlow, Stable Diffusion и Diffusers.') },
+  { name: t('Backend & data', 'Backend и данные'), summary: 'SQL · FastAPI · Django · Spark', detail: t('REST API, Flask, PostgreSQL, HiveQL, Airflow, Hadoop (HDFS, Sqoop), Docker, Git and CI/CD.', 'REST API, Flask, PostgreSQL, HiveQL, Airflow, Hadoop (HDFS, Sqoop), Docker, Git и CI/CD.') },
+  { name: t('Analytics & statistics', 'Аналитика и статистика'), summary: t('A/B tests · confidence intervals · BI', 'A/B-тесты · доверительные интервалы · BI'), detail: t('Product metrics, data quality checks, pandas, NumPy, Jupyter, DataLens and university coursework in convex optimisation.', 'Продуктовые метрики, проверки качества данных, pandas, NumPy, Jupyter, DataLens и университетский курс по выпуклой оптимизации.') },
+  { name: t('Computer vision', 'Компьютерное зрение'), summary: 'OpenCV · YOLO · CLIP · SAM', detail: t('Classification, segmentation, semantic clustering, ORB/RANSAC, Albumentations and image generation.', 'Классификация, сегментация, семантическая кластеризация, ORB/RANSAC, Albumentations и генерация изображений.') },
+];
+
 export const categories = {
   all: t('All work', 'Все работы'), analytics: t('Analytics', 'Аналитика'),
   engineering: t('Engineering', 'Разработка'), research: t('Research', 'Исследования'),
@@ -63,7 +84,7 @@ export const projects = [
     type: t('ML application', 'ML-приложение'),
     summary: t('A web app that identifies mentions of 11 soft skills in employee feedback.', 'Веб-приложение для поиска упоминаний 11 гибких навыков в отзывах сотрудников.'),
     detail: t('The ML component classifies mentions of soft skills and helps organise feedback into a summary for review.', 'ML-компонент классифицирует упоминания навыков и помогает собрать сводку для дальнейшего разбора.'),
-    tools: ['Django', 'Transformers', 'Llama'],
+    tools: ['Django', 'Transformers', 'Llama'], url: 'https://github.com/Chehmet/ML_Feedback_Analyzer',
   },
   {
     id: 'alumni', visual: 'alumni', category: ['engineering'],
@@ -73,13 +94,29 @@ export const projects = [
     detail: t('The team’s capstone report describes the Django architecture, project roles and initial work on the AI chat.', 'В отчёте команды описаны архитектура на Django, роли участников и первые наработки по AI-чату.'),
     tools: ['Python', 'Django', 'AI chat'], url: 'https://capstone.innopolis.university/docs/2024/alumni/week2/', source: t('University report', 'Отчёт университета'),
   },
+  {
+    id: 'outpainting', category: ['engineering'],
+    name: t('Image outpainting and inpainting', 'Расширение и восстановление изображений'),
+    type: t('Computer vision project', 'Проект по компьютерному зрению'),
+    summary: t('Built a diffusion pipeline to extend images and reconstruct masked areas.', 'Собрала диффузионный пайплайн для расширения изображений и восстановления областей под маской.'),
+    detail: t('Worked with Diffusers, Stable Diffusion and ControlNet. The public repository contains project materials.', 'Работала с Diffusers, Stable Diffusion и ControlNet. Материалы проекта доступны в репозитории.'),
+    tools: ['PyTorch', 'Diffusers', 'ControlNet'], url: 'https://github.com/Chehmet/CV_outpainting',
+  },
+  {
+    id: 'hiring-data', category: ['analytics'],
+    name: t('Visualising HH.ru data', 'Визуализация данных HH.ru'),
+    type: t('Data notebook', 'Аналитический ноутбук'),
+    summary: t('A public notebook with exploratory charts for HH.ru data.', 'Открытый ноутбук с визуальным разбором данных HH.ru.'),
+    detail: t('The repository includes the notebook and visual outputs for inspection.', 'В репозитории можно посмотреть ноутбук и ход анализа.'),
+    tools: ['Jupyter', 'Data visualisation'], url: 'https://github.com/Chehmet/Visulization_HH.ru',
+  },
 ];
 
 export const experience = [
   { name: t('T-Bank', 'Т-Банк'), role: t('Backend engineering intern', 'Стажёрка backend-разработки'), context: t('3-month internship', 'Стажировка · 3 месяца'), text: t('Developed Python components for an internal AI agent and wrote automated checks to see whether different user phrasings triggered the intended workflow.', 'Дорабатывала Python-компоненты внутреннего AI-агента и писала автоматические проверки, чтобы выяснить, запускают ли разные формулировки запроса нужный сценарий.'), tags: ['Python', 'Agent evaluation', 'Git'] },
-  { name: t('Generative models project', 'Проект с генеративными моделями'), role: t('Applied AI', 'Прикладной AI'), text: t('Worked with generative models and evaluated the quality of model outputs.', 'Работала с генеративными моделями и оценивала качество их ответов.'), tags: ['Python', 'Generative AI'] },
-  { name: t('Along', 'Алонг'), role: t('AI agent project', 'Проект с AI-агентами'), text: t('Worked on prompts and agent workflows for data processing and user interactions.', 'Работала с промптами и сценариями агентов для обработки данных и взаимодействия с пользователями.'), tags: ['LLM', 'n8n', 'JSON'] },
-  { name: t('B-Rain Solutions', 'Б-Рейн Солюшенс'), role: t('Computer vision intern', 'Стажёрка Computer Vision'), text: t('Worked on image classification, segmentation and semantic clustering, using models such as CLIP and SAM.', 'Работала с классификацией, сегментацией и семантической кластеризацией изображений, в том числе с CLIP и SAM.'), tags: ['PyTorch', 'OpenCV', 'CLIP', 'SAM'] },
+  { name: 'MWS AI', role: 'AI Engineer', context: t('Feb–May 2026', 'Февраль–май 2026'), text: t('Evaluated LLMs online and offline, traced patterns in model errors and tested changes to input features for product tasks.', 'Оценивала LLM онлайн и офлайн, искала закономерности в ошибках модели и проверяла изменения входных признаков для продуктовых задач.'), tags: ['Python', 'LLM evaluation', 'Error analysis'] },
+  { name: t('Along', 'Алонг'), role: 'AI Engineer', context: t('Aug 2025–Jan 2026', 'Август 2025 — январь 2026'), text: t('Developed and maintained AI agent workflows for data processing and user interactions. Analysed experiments and adjusted prompts and scenarios.', 'Разрабатывала и поддерживала сценарии AI-агентов для обработки данных и диалогов с пользователями. Анализировала эксперименты, дорабатывала промпты и логику сценариев.'), tags: ['LLM', 'n8n', 'JSON', 'Experiment analysis'] },
+  { name: t('B-Rain Solutions', 'Б-Рейн Солюшенс'), role: t('ML Engineer · Computer Vision', 'ML Engineer · компьютерное зрение'), context: t('Oct 2024–Aug 2025', 'Октябрь 2024 — август 2025'), text: t('Worked on classification, CLIP and DBSCAN semantic clustering, ORB/RANSAC image alignment and zero-shot segmentation with SAM.', 'Работала с классификацией, семантической кластеризацией на CLIP и DBSCAN, совмещением изображений через ORB/RANSAC и zero-shot-сегментацией с SAM.'), tags: ['PyTorch', 'OpenCV', 'CLIP', 'SAM'] },
 ];
 
 export const publication = {

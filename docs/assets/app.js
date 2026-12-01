@@ -1,4 +1,4 @@
-import { categories, experience, links, projects, studcampCertificates, publication } from './content.js';
+import { categories, experience, links, projects, profile, skills, githubStats, studcampCertificates, publication } from './content.js';
 
 const page = document.body.dataset.page;
 const base = document.body.dataset.base || '/';
@@ -39,40 +39,85 @@ function footer() {
 
 const title = (id, heading, copy = '') => `<div class="section-heading"><h2 id="${id}">${heading}</h2>${copy ? `<p>${copy}</p>` : ''}</div>`;
 
-function visual(kind) {
-  if (kind === 'experiment') return `<div class="viz experiment" role="img" aria-label="${tr('Case study conversion: A 65.65%, B 80.40%', 'Конверсия в кейсе: A 65,65%, B 80,40%')}"><strong>${tr('+14.75', '+14,75')} <small>${tr('pp', 'п. п.')}</small></strong><div class="bar-area"><div><i style="--bar:65.65%"></i><span>A</span></div><div><i style="--bar:80.4%"></i><span>B</span></div></div></div>`;
-  if (kind === 'flights') return `<div class="viz flights" aria-hidden="true"><div class="radar"><i></i><i></i><i></i><i></i><i></i><span></span><span></span><span></span><span></span></div><span class="viz-caption">HIVEQL / SPARK ML</span></div>`;
-  if (kind === 'rag') return `<div class="viz rag" aria-hidden="true"><div class="rag-steps"><span>${tr('Query', 'Запрос')}</span><i></i><span>FAISS</span><i></i><span>LLM</span></div><div class="rag-points">${Array.from({ length: 50 }, () => '<i></i>').join('')}</div></div>`;
-  if (kind === 'research') return `<div class="viz research" aria-hidden="true"><div class="research-bars">${[38, 86, 51, 77, 48, 96, 69, 57].map(size => `<i style="--size:${size}%"></i>`).join('')}</div><span class="viz-caption">NLP / AINA 2026</span></div>`;
-  if (kind === 'feedback') return `<div class="viz feedback" aria-hidden="true"><strong>11</strong><span>${tr('soft skills', 'гибких навыков')}</span><div class="feedback-grid"></div></div>`;
-  return `<div class="viz alumni" aria-hidden="true"><div><b>IU</b><i></i><i></i><i></i></div><span class="viz-caption">DJANGO / AI CHAT</span></div>`;
+
+function contactLinks() {
+  return [
+    `<a href="mailto:${esc(profile.email)}">${esc(profile.email)}</a>`,
+    `<a href="tel:${esc(profile.phone)}">${esc(profile.phoneLabel)}</a>`,
+    external(profile.telegram, 'Telegram'),
+    external(links.linkedin, 'LinkedIn'),
+    external(links.github, 'GitHub'),
+    ...(profile.vk ? [external(profile.vk, 'ВКонтакте')] : []),
+  ].join('');
+}
+
+function profileOverview() {
+  const metrics = [
+    [githubStats.publicRepos, tr('public repositories', 'публичных репозиториев')],
+    [githubStats.sourceRepos, tr('non-fork repositories', 'репозитория без форка')],
+    [githubStats.followers, tr('followers', 'подписчиков')],
+    [githubStats.stars, tr('repository stars', 'звезды в репозиториях')],
+  ];
+  const dateFormat = new Intl.DateTimeFormat(lang === 'ru' ? 'ru-RU' : 'en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
+  const checked = dateFormat.format(new Date(githubStats.checked));
+  return `<section class="wrap profile-overview" id="overview" aria-labelledby="hero-title">
+    <div class="profile-identity">
+      <img class="portrait" src="${base}assets/portrait.jpg" width="960" height="1280" fetchpriority="high" alt="${tr('Chulpan Valiullina at her Innopolis University graduation', 'Чулпан Валиуллина на выпускном Университета Иннополис')}">
+      <div class="profile-name">
+        <p class="profile-role">${tr('AI / ML engineering · Data analytics', 'AI / ML-разработка · Аналитика данных')}</p>
+        <h1 id="hero-title">${name}</h1>
+        <p class="profile-summary">${tr('I evaluate LLMs, build Python services and analyse product experiments.', 'Оцениваю LLM, разрабатываю сервисы на Python и анализирую продуктовые эксперименты.')}</p>
+      </div>
+      <div class="profile-details">
+        <nav class="contact-links" id="contacts" aria-label="${tr('Contact links', 'Контакты')}">${contactLinks()}</nav>
+        <p class="languages"><strong>${tr('Languages', 'Языки')}</strong> ${profile.languages.map(pick).join(' · ')}</p>
+        <div class="proof-links">
+          <a href="#experience">${tr('T-Bank · MWS AI', 'Т-Банк · MWS AI')}</a>
+          <a href="#education">${tr('Innopolis University', 'Университет Иннополис')}</a>
+          <a href="${url('/publications/')}">Springer · AINA 2026</a>
+        </div>
+      </div>
+    </div>
+    <aside class="github-overview" aria-labelledby="github-heading">
+      <div class="github-heading"><h2 id="github-heading">GitHub</h2>${external(links.github, '@Chehmet')}</div>
+      <dl class="github-metrics">${metrics.map(([count, label]) => `<div><dt>${label}</dt><dd>${count}</dd></div>`).join('')}</dl>
+      <p class="github-meta">${githubStats.languages.join(' · ')}<br><time datetime="${githubStats.checked}">${checked}</time></p>
+    </aside>
+    <div class="skill-overview" aria-label="${tr('Key skills', 'Ключевые навыки')}">
+      ${skills.map(skill => `<details><summary><strong>${pick(skill.name)}</strong><span>${pick(skill.summary)}</span></summary><p>${pick(skill.detail)}</p></details>`).join('')}
+    </div>
+    <nav class="profile-featured" aria-label="${tr('Featured projects', 'Ключевые проекты')}">
+      <strong>${tr('Featured projects', 'Ключевые проекты')}</strong>
+      <a href="#project-rag">RAG · Quran Chat Assistant</a>
+      <a href="#project-payments">${tr('Product analytics · A/B test', 'Продуктовая аналитика · A/B-тест')}</a>
+      <a href="#project-language">NLP · Springer</a>
+    </nav>
+  </section>`;
 }
 
 function projectCard(project) {
   const source = project.source ? pick(project.source) : 'GitHub';
+  const result = project.id === 'payments' ? `<p class="case-result">${tr('+14.75 pp in conversion · case dataset', '+14,75 п. п. к конверсии · данные кейса')}</p>` : '';
   return `<article class="project" id="project-${project.id}" data-categories="${project.category.join(' ')}">
-    ${visual(project.visual)}<div class="project-content"><p class="eyebrow">${pick(project.type)}</p><h3>${pick(project.name)}</h3><p>${pick(project.summary)}</p>${tags(project.tools)}
-    <details><summary>${tr('Case details', 'Подробности кейса')}</summary><p>${pick(project.detail)}</p></details>
-    ${project.url ? external(project.url, source, 'text-link') : ''}</div></article>`;
+    <div class="project-content">
+      <p class="eyebrow">${pick(project.type)}</p><h3>${pick(project.name)}</h3>
+      <p>${pick(project.summary)}</p>${result}${tags(project.tools)}
+      <details><summary>${tr('Methods and contribution', 'Методы и личный вклад')}</summary><p>${pick(project.detail)}</p></details>
+      ${project.url ? external(project.url, source, 'text-link') : ''}
+    </div>
+  </article>`;
 }
 
 function home() {
   return `<main id="main">
-    <div class="hero-shell"><section class="wrap hero" aria-labelledby="hero-title">
-      <div class="hero-copy"><p class="eyebrow hero-role">${tr('AI ENGINEERING / DATA ANALYTICS', 'AI-РАЗРАБОТКА / АНАЛИТИКА ДАННЫХ')}</p>
-      <h1 id="hero-title">${tr('Chulpan<br>Valiullina', 'Чулпан<br>Валиуллина')}</h1>
-      <p class="hero-intro">${tr('I build AI tools and use data to evaluate how products work. My projects span LLM evaluation, product experiments and NLP research.', 'Разрабатываю AI-инструменты и использую данные, чтобы оценивать работу продуктов. Мои проекты охватывают оценку LLM, продуктовые эксперименты и исследования в NLP.')}</p>
-      <div class="actions"><a class="button primary" href="#work">${tr('Explore my work', 'Смотреть проекты')}</a>${external(links.linkedin, 'LinkedIn', 'button outline')}</div></div>
-      <div class="hero-art" aria-hidden="true"><img src="${base}assets/contours.webp" width="1000" height="1000" alt="" fetchpriority="high"><span class="art-mark mark-top"></span><span class="art-mark mark-bottom"></span></div>
-    </section></div>
-    <div class="credential-band"><div class="wrap credential-inner"><a href="#experience"><strong>${tr('T-Bank', 'Т-Банк')}</strong><span>${tr('Backend engineering', 'Backend-разработка')}</span></a><a href="#education"><strong>${tr('Innopolis University', 'Университет Иннополис')}</strong><span>${tr('Data & AI', 'Данные и AI')}</span></a><a href="${url('/publications/')}"><strong>Springer · AINA 2026</strong><span>${tr('Published NLP research', 'Публикация по NLP')}</span></a></div></div>
+    ${profileOverview()}
     <section class="wrap section" id="work" aria-labelledby="work-title">
-      ${title('work-title', tr('Selected work', 'Избранные проекты'), tr('Product experiments, data pipelines and AI systems.', 'Продуктовые эксперименты, пайплайны данных и AI-системы.'))}
+      ${title('work-title', tr('Projects', 'Проекты'))}
       <div class="filter" aria-label="${tr('Filter projects by area', 'Фильтр проектов по направлению')}">${Object.entries(categories).map(([id, label]) => `<button data-filter="${id}" aria-pressed="${id === 'all'}">${pick(label)}</button>`).join('')}</div>
       <div class="project-grid">${projects.map(projectCard).join('')}</div>
     </section>
     <section class="experience-shell" id="experience"><div class="wrap section experience-layout">
-      ${title('experience-title', tr('Experience', 'Опыт работы'), tr('Backend engineering, AI agents and computer vision.', 'Backend-разработка, AI-агенты и компьютерное зрение.'))}
+      ${title('experience-title', tr('Experience', 'Опыт работы'))}
       <div class="timeline" aria-labelledby="experience-title">${experience.map(item => `<article><div class="timeline-heading"><div><p class="eyebrow">${pick(item.role)}</p><h3>${pick(item.name)}</h3></div>${item.context ? `<span>${pick(item.context)}</span>` : ''}</div><p>${pick(item.text)}</p>${tags(item.tags)}</article>`).join('')}</div>
     </div></section>
     <section class="wrap section" id="education">
@@ -92,8 +137,7 @@ function home() {
         return `<article class="education certificate"><a class="certificate-image" href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="${esc(tr('Certificate of participation: ', 'Сертификат участника: ') + name)}" width="989" height="1400" loading="lazy"></a><div class="certificate-caption"><p>${esc(pick(item.school))}</p><h3>${esc(name)}</h3><p>№ ${item.number} · ${tr('72 hours', '72 часа')}</p>${external(item.verify, tr('Verify with Yandex', 'Проверить у Яндекса'), 'text-link')}</div></article>`;
       }).join('')}</div>
     </section>
-    <div class="research-callout"><div class="wrap research-inner"><div><p class="eyebrow">${tr('RESEARCH · SPRINGER', 'ИССЛЕДОВАНИЯ · SPRINGER')}</p><h2>${tr('How do we measure<br>creativity in text?', 'Как измерить<br>креативность текста?')}</h2></div><div><p>${tr('Our AINA 2026 chapter uses eight linguistic markers to compare human and machine-generated writing.', 'В работе для AINA 2026 мы сравнили тексты людей и языковых моделей по восьми лингвистическим маркерам.')}</p><a class="button dark" href="${url('/publications/')}">${tr('Read my publications', 'Смотреть публикации')}</a></div></div></div>
-    <section class="wrap section contact"><h2>${tr('Let’s talk', 'Давайте знакомиться')}</h2><p>${tr('For roles in AI engineering, analytics or applied research, reach me on LinkedIn.', 'Если вы ищете специалистку по AI-разработке, аналитике или прикладным исследованиям, напишите мне в LinkedIn.')}</p>${external(links.linkedin, 'LinkedIn', 'button dark')}</section>
+    <section class="wrap section publication-feature"><div><p class="eyebrow">Springer · AINA 2026</p><h2>${tr('Research', 'Исследования')}</h2><p>${tr('Eight linguistic markers for comparing human-written and LLM-generated text.', 'Восемь языковых маркеров для сравнения текстов людей и языковых моделей.')}</p></div><div class="publication-actions"><a class="button dark" href="${url('/publications/')}">${tr('Publications', 'Публикации')}</a>${external(links.scholar, 'Google Scholar', 'button light')}</div></section>
   </main>`;
 }
 
@@ -138,7 +182,7 @@ window.addEventListener('hashchange', preserveLanguageAnchors);
 if (location.hash) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
 
 app.addEventListener('click', event => {
-  const button = event.target.closest('[data-filter]');
+  const button = event.target.closest('[data-filter]') || (event.target.closest('.profile-featured a') && app.querySelector('[data-filter="all"]'));
   if (!button) return;
   for (const filter of app.querySelectorAll('[data-filter]')) filter.setAttribute('aria-pressed', filter === button);
   for (const card of app.querySelectorAll('[data-categories]')) card.hidden = button.dataset.filter !== 'all' && !card.dataset.categories.split(' ').includes(button.dataset.filter);

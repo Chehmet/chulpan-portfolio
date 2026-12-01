@@ -8,7 +8,7 @@ const assets = {
   '/assets/app.js': ['app.js', 'text/javascript; charset=utf-8'],
   '/assets/content.js': ['content.js', 'text/javascript; charset=utf-8'],
   '/assets/studio.js': ['studio.js', 'text/javascript; charset=utf-8'],
-  '/assets/contours.webp': ['contours.webp', 'image/webp', true],
+  '/assets/portrait.jpg': ['portrait.jpg', 'image/jpeg', true],
   ...Object.fromEntries(studcampCertificates.map(({ image }) => [`/assets/${image}`, [image, 'image/webp', true]])),
 };
 

@@ -1,7 +1,7 @@
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { categories, experience, links, projects, publication, studcampCertificates, visaGroups } from './site/content.js';
+import { categories, experience, githubStats, links, profile, projects, publication, skills, studcampCertificates, visaGroups } from './site/content.js';
 
 const root = fileURLToPath(new URL('./dist/github-pages/', import.meta.url));
 const source = fileURLToPath(new URL('./site/', import.meta.url));
@@ -25,8 +25,8 @@ ${details}
 
 const variants = [
   {
-    dir: 'portfolio', id: 'portfolio', app: 'app.js', assets: ['style.css', 'app.js', 'studio.js', 'pages-storage.js', 'contours.webp', ...studcampCertificates.map(({ image }) => image)],
-    data: { categories, experience, links: { github: links.github, linkedin: links.linkedin, scholar: links.scholar, chapter: links.chapter }, projects, publication, studcampCertificates, visaGroups: [] },
+    dir: 'portfolio', id: 'portfolio', app: 'app.js', assets: ['style.css', 'app.js', 'studio.js', 'pages-storage.js', 'portrait.jpg', ...studcampCertificates.map(({ image }) => image)],
+    data: { categories, experience, githubStats, links: { github: links.github, linkedin: links.linkedin, scholar: links.scholar, chapter: links.chapter }, profile, projects, publication, skills, studcampCertificates, visaGroups: [] },
     routes: [
       { path: '', page: 'home', title: 'Chulpan Valiullina — AI Engineering & Data Analytics' },
       { path: 'publications', page: 'publications', title: 'Publications — Chulpan Valiullina' },
@@ -41,7 +41,7 @@ const variants = [
 
 В публичную выгрузку попадают только записи со статусом для публикации. PDF хранится по внешней ссылке. Работа Springer уже добавлена в сайт. 
 
-Контурная иллюстрация создана встроенным инструментом ImageGen и находится в **assets/contours.webp**. [Публикация Springer](https://link.springer.com/chapter/10.1007/978-3-032-23286-1_7).`),
+На главной использован предоставленный выпускной портрет. Числа GitHub отражают публичные репозитории на дату, указанную в карточке. [Публикация Springer](https://link.springer.com/chapter/10.1007/978-3-032-23286-1_7).`),
   },
   {
     dir: 'uk-global-talent', id: 'visa', app: 'visa-app.js', assets: ['style.css', 'visa.css', 'visa-app.js', 'studio.js', 'pages-storage.js'],

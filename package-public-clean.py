@@ -9,7 +9,7 @@ archive = project.parent / 'chulpan-portfolio-public-clean.zip'
 files = {
     '.nojekyll', 'README.md', 'index.html', 'publications-data.json',
     'publications/index.html', 'editor/index.html', 'assets/style.css',
-    'assets/app.js', 'assets/content.js', 'assets/contours.webp',
+    'assets/app.js', 'assets/content.js', 'assets/portrait.jpg',
     'assets/cert-studcamp-itmo.webp', 'assets/cert-studcamp-nsu.webp', 'assets/cert-studcamp-mipt.webp',
     'assets/pages-storage.js', 'assets/publication-editor.js',
 }
@@ -22,7 +22,7 @@ if actual != files:
 for name in files:
     if not (source / name).is_file():
         raise ValueError(f'Missing {name}')
-    if not name.endswith('.webp'):
+    if not name.endswith(('.webp', '.jpg')):
         text = (source / name).read_text(encoding='utf8')
         match = private_terms.search(text)
         if match:

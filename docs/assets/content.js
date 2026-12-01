@@ -42,21 +42,20 @@ export const experience = [
     ]
   },
   {
-    "name": {
-      "en": "Generative models project",
-      "ru": "Проект с генеративными моделями"
-    },
-    "role": {
-      "en": "Applied AI",
-      "ru": "Прикладной AI"
+    "name": "MWS AI",
+    "role": "AI Engineer",
+    "context": {
+      "en": "Feb–May 2026",
+      "ru": "Февраль–май 2026"
     },
     "text": {
-      "en": "Worked with generative models and evaluated the quality of model outputs.",
-      "ru": "Работала с генеративными моделями и оценивала качество их ответов."
+      "en": "Evaluated LLMs online and offline, traced patterns in model errors and tested changes to input features for product tasks.",
+      "ru": "Оценивала LLM онлайн и офлайн, искала закономерности в ошибках модели и проверяла изменения входных признаков для продуктовых задач."
     },
     "tags": [
       "Python",
-      "Generative AI"
+      "LLM evaluation",
+      "Error analysis"
     ]
   },
   {
@@ -64,18 +63,20 @@ export const experience = [
       "en": "Along",
       "ru": "Алонг"
     },
-    "role": {
-      "en": "AI agent project",
-      "ru": "Проект с AI-агентами"
+    "role": "AI Engineer",
+    "context": {
+      "en": "Aug 2025–Jan 2026",
+      "ru": "Август 2025 — январь 2026"
     },
     "text": {
-      "en": "Worked on prompts and agent workflows for data processing and user interactions.",
-      "ru": "Работала с промптами и сценариями агентов для обработки данных и взаимодействия с пользователями."
+      "en": "Developed and maintained AI agent workflows for data processing and user interactions. Analysed experiments and adjusted prompts and scenarios.",
+      "ru": "Разрабатывала и поддерживала сценарии AI-агентов для обработки данных и диалогов с пользователями. Анализировала эксперименты, дорабатывала промпты и логику сценариев."
     },
     "tags": [
       "LLM",
       "n8n",
-      "JSON"
+      "JSON",
+      "Experiment analysis"
     ]
   },
   {
@@ -84,12 +85,16 @@ export const experience = [
       "ru": "Б-Рейн Солюшенс"
     },
     "role": {
-      "en": "Computer vision intern",
-      "ru": "Стажёрка Computer Vision"
+      "en": "ML Engineer · Computer Vision",
+      "ru": "ML Engineer · компьютерное зрение"
+    },
+    "context": {
+      "en": "Oct 2024–Aug 2025",
+      "ru": "Октябрь 2024 — август 2025"
     },
     "text": {
-      "en": "Worked on image classification, segmentation and semantic clustering, using models such as CLIP and SAM.",
-      "ru": "Работала с классификацией, сегментацией и семантической кластеризацией изображений, в том числе с CLIP и SAM."
+      "en": "Worked on classification, CLIP and DBSCAN semantic clustering, ORB/RANSAC image alignment and zero-shot segmentation with SAM.",
+      "ru": "Работала с классификацией, семантической кластеризацией на CLIP и DBSCAN, совмещением изображений через ORB/RANSAC и zero-shot-сегментацией с SAM."
     },
     "tags": [
       "PyTorch",
@@ -100,11 +105,50 @@ export const experience = [
   }
 ];
 
+export const githubStats = {
+  "checked": "2026-11-28",
+  "publicRepos": 35,
+  "sourceRepos": 32,
+  "followers": 10,
+  "stars": 3,
+  "languages": [
+    "Jupyter Notebook",
+    "JavaScript",
+    "Python"
+  ]
+};
+
 export const links = {
   "github": "https://github.com/Chehmet",
   "linkedin": "https://www.linkedin.com/in/chulpan-valiullina-071aa3300/",
   "scholar": "https://scholar.google.com/citations?user=DrgQHDQAAAAJ&hl=en",
   "chapter": "https://link.springer.com/chapter/10.1007/978-3-032-23286-1_7"
+};
+
+export const profile = {
+  "email": "chulpanvaliullina@bk.ru",
+  "telegram": "https://t.me/Chehmet",
+  "phone": "+79178907008",
+  "phoneLabel": "+7 917 890-70-08",
+  "vk": "",
+  "languages": [
+    {
+      "en": "Russian",
+      "ru": "Русский"
+    },
+    {
+      "en": "English",
+      "ru": "Английский"
+    },
+    {
+      "en": "Tatar",
+      "ru": "Татарский"
+    },
+    {
+      "en": "Turkish",
+      "ru": "Турецкий"
+    }
+  ]
 };
 
 export const projects = [
@@ -254,7 +298,8 @@ export const projects = [
       "Django",
       "Transformers",
       "Llama"
-    ]
+    ],
+    "url": "https://github.com/Chehmet/ML_Feedback_Analyzer"
   },
   {
     "id": "alumni",
@@ -288,6 +333,61 @@ export const projects = [
       "en": "University report",
       "ru": "Отчёт университета"
     }
+  },
+  {
+    "id": "outpainting",
+    "category": [
+      "engineering"
+    ],
+    "name": {
+      "en": "Image outpainting and inpainting",
+      "ru": "Расширение и восстановление изображений"
+    },
+    "type": {
+      "en": "Computer vision project",
+      "ru": "Проект по компьютерному зрению"
+    },
+    "summary": {
+      "en": "Built a diffusion pipeline to extend images and reconstruct masked areas.",
+      "ru": "Собрала диффузионный пайплайн для расширения изображений и восстановления областей под маской."
+    },
+    "detail": {
+      "en": "Worked with Diffusers, Stable Diffusion and ControlNet. The public repository contains project materials.",
+      "ru": "Работала с Diffusers, Stable Diffusion и ControlNet. Материалы проекта доступны в репозитории."
+    },
+    "tools": [
+      "PyTorch",
+      "Diffusers",
+      "ControlNet"
+    ],
+    "url": "https://github.com/Chehmet/CV_outpainting"
+  },
+  {
+    "id": "hiring-data",
+    "category": [
+      "analytics"
+    ],
+    "name": {
+      "en": "Visualising HH.ru data",
+      "ru": "Визуализация данных HH.ru"
+    },
+    "type": {
+      "en": "Data notebook",
+      "ru": "Аналитический ноутбук"
+    },
+    "summary": {
+      "en": "A public notebook with exploratory charts for HH.ru data.",
+      "ru": "Открытый ноутбук с визуальным разбором данных HH.ru."
+    },
+    "detail": {
+      "en": "The repository includes the notebook and visual outputs for inspection.",
+      "ru": "В репозитории можно посмотреть ноутбук и ход анализа."
+    },
+    "tools": [
+      "Jupyter",
+      "Data visualisation"
+    ],
+    "url": "https://github.com/Chehmet/Visulization_HH.ru"
   }
 ];
 
@@ -304,6 +404,56 @@ export const publication = {
   "url": "https://link.springer.com/chapter/10.1007/978-3-032-23286-1_7",
   "doi": "10.1007/978-3-032-23286-1_7"
 };
+
+export const skills = [
+  {
+    "name": {
+      "en": "ML & NLP",
+      "ru": "ML и NLP"
+    },
+    "summary": "Python · PyTorch · RAG · LLM evaluation",
+    "detail": {
+      "en": "Transformers, SentenceTransformers, Haystack, FAISS, Scikit-learn, TensorFlow, Stable Diffusion and Diffusers.",
+      "ru": "Transformers, SentenceTransformers, Haystack, FAISS, Scikit-learn, TensorFlow, Stable Diffusion и Diffusers."
+    }
+  },
+  {
+    "name": {
+      "en": "Backend & data",
+      "ru": "Backend и данные"
+    },
+    "summary": "SQL · FastAPI · Django · Spark",
+    "detail": {
+      "en": "REST API, Flask, PostgreSQL, HiveQL, Airflow, Hadoop (HDFS, Sqoop), Docker, Git and CI/CD.",
+      "ru": "REST API, Flask, PostgreSQL, HiveQL, Airflow, Hadoop (HDFS, Sqoop), Docker, Git и CI/CD."
+    }
+  },
+  {
+    "name": {
+      "en": "Analytics & statistics",
+      "ru": "Аналитика и статистика"
+    },
+    "summary": {
+      "en": "A/B tests · confidence intervals · BI",
+      "ru": "A/B-тесты · доверительные интервалы · BI"
+    },
+    "detail": {
+      "en": "Product metrics, data quality checks, pandas, NumPy, Jupyter, DataLens and university coursework in convex optimisation.",
+      "ru": "Продуктовые метрики, проверки качества данных, pandas, NumPy, Jupyter, DataLens и университетский курс по выпуклой оптимизации."
+    }
+  },
+  {
+    "name": {
+      "en": "Computer vision",
+      "ru": "Компьютерное зрение"
+    },
+    "summary": "OpenCV · YOLO · CLIP · SAM",
+    "detail": {
+      "en": "Classification, segmentation, semantic clustering, ORB/RANSAC, Albumentations and image generation.",
+      "ru": "Классификация, сегментация, семантическая кластеризация, ORB/RANSAC, Albumentations и генерация изображений."
+    }
+  }
+];
 
 export const studcampCertificates = [
   {

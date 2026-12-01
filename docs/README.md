@@ -17,6 +17,6 @@
 
 В публичную выгрузку попадают только записи со статусом для публикации. PDF хранится по внешней ссылке. Работа Springer уже добавлена в сайт. 
 
-Контурная иллюстрация создана встроенным инструментом ImageGen и находится в **assets/contours.webp**. [Публикация Springer](https://link.springer.com/chapter/10.1007/978-3-032-23286-1_7).
+На главной использован предоставленный выпускной портрет. Числа GitHub отражают публичные репозитории на дату, указанную в карточке. [Публикация Springer](https://link.springer.com/chapter/10.1007/978-3-032-23286-1_7).
 
 [Документация GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
