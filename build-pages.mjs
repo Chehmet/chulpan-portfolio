@@ -1,7 +1,8 @@
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { categories, experience, githubStats, links, profile, projects, publication, skills, studcampCertificates, visaGroups } from './site/content.js';
+import { links, publication, studcampCertificates, visaGroups } from './site/content.js';
+import { validatePortfolio } from './site/portfolio.js';
 
 const root = fileURLToPath(new URL('./dist/github-pages/', import.meta.url));
 const source = fileURLToPath(new URL('./site/', import.meta.url));
@@ -25,23 +26,27 @@ ${details}
 
 const variants = [
   {
-    dir: 'portfolio', id: 'portfolio', app: 'app.js', assets: ['style.css', 'app.js', 'studio.js', 'pages-storage.js', 'portrait.jpg', ...studcampCertificates.map(({ image }) => image)],
-    data: { categories, experience, githubStats, links: { github: links.github, linkedin: links.linkedin, scholar: links.scholar, chapter: links.chapter }, profile, projects, publication, skills, studcampCertificates, visaGroups: [] },
+    dir: 'portfolio', id: 'portfolio', app: 'app.js', assets: ['style.css', 'portfolio.css', 'app.js', 'portfolio.js', 'portfolio-home.js', 'portfolio-editor.js', 'studio.js', 'pages-storage.js', 'portrait.jpg', ...studcampCertificates.map(({ image }) => image)],
+    data: { links: { github: links.github, linkedin: links.linkedin, scholar: links.scholar, chapter: links.chapter }, publication, studcampCertificates, visaGroups: [] },
     routes: [
-      { path: '', page: 'home', title: 'Chulpan Valiullina — AI Engineering & Data Analytics' },
+      { path: '', page: 'home', title: 'Chulpan Valiullina — Applied Machine Learning & LLM Evaluation' },
       { path: 'publications', page: 'publications', title: 'Publications — Chulpan Valiullina' },
-      { path: 'editor', page: 'studio', title: 'Publication Editor — Chulpan Valiullina', noindex: true },
+      { path: 'editor', page: 'studio', title: 'Portfolio Editor — Chulpan Valiullina', noindex: true },
     ],
-    description: 'Chulpan Valiullina’s bilingual portfolio across AI engineering, data analytics and NLP research.',
-    guide: readme('Портфолио Чулпан Валиуллиной', `## Как добавлять публикации
+    description: 'Chulpan Valiullina · Applied machine learning, LLM evaluation, NLP research and data analytics. Portfolio in English and Russian.',
+    guide: readme('Портфолио Чулпан Валиуллиной', `## Как обновить главную
 
-Откройте в подвале сайта **Редактор публикаций**. Добавьте название, аннотацию, ссылку на PDF или текст. Можно заполнить один язык или оба. Нажмите **Предпросмотр**, чтобы проверить карточку.
+Откройте **Редактор сайта** в подвале и выберите раздел и язык содержания. Сохраните изменения в браузере, проверьте их через **Предпросмотр черновика** и скачайте **portfolio-content.json**. Замените содержимое \`docs/portfolio-content.json\` на GitHub и сделайте коммит в ветку публикации. Этот же файл можно редактировать напрямую на GitHub. Повторная сборка сохраняет его.
+
+## Как добавлять публикации
+
+Откройте **Редактор сайта** в подвале. В разделе публикаций добавьте название, аннотацию, ссылку на PDF или текст. Можно заполнить один язык или оба. Нажмите **Предпросмотр**, чтобы проверить карточку.
 
 Черновики и правки хранятся в текущем браузере. Чтобы поделиться материалом, выберите «Препринт», «Рабочая статья» или «Опубликовано», сохраните запись и нажмите **Скачать publications-data.json**. Замените этот файл в папке, выбранной источником GitHub Pages, например **docs/publications-data.json**. После обновления GitHub Pages запись будет видна всем посетителям. Для снятия записи выберите «Личный черновик» и повторите выгрузку и замену файла.
 
 В публичную выгрузку попадают только записи со статусом для публикации. PDF хранится по внешней ссылке. Работа Springer уже добавлена в сайт. 
 
-На главной использован предоставленный выпускной портрет. Числа GitHub отражают публичные репозитории на дату, указанную в карточке. [Публикация Springer](https://link.springer.com/chapter/10.1007/978-3-032-23286-1_7).`),
+На главной использован отредактированный выпускной портрет. [Публикация Springer](https://link.springer.com/chapter/10.1007/978-3-032-23286-1_7).`),
   },
   {
     dir: 'uk-global-talent', id: 'visa', app: 'visa-app.js', assets: ['style.css', 'visa.css', 'visa-app.js', 'studio.js', 'pages-storage.js'],
@@ -70,7 +75,14 @@ async function buildVariant(variant) {
   await writeFile(join(assets, 'content.js'), exported + '\n');
   await writeFile(join(folder, 'README.md'), variant.guide);
   await writeFile(join(folder, '.nojekyll'), '');
-  if (variant.id === 'portfolio') await writeFile(join(folder, 'publications-data.json'), '[]\n');
+  if (variant.id === 'portfolio') {
+    const config = await readFile(new URL('./docs/portfolio-content.json', import.meta.url), 'utf8');
+    validatePortfolio(JSON.parse(config));
+    await Promise.all([
+      writeFile(join(folder, 'publications-data.json'), '[]\n'),
+      writeFile(join(folder, 'portfolio-content.json'), config),
+    ]);
+  }
 
   for (const route of variant.routes) {
     const base = route.path ? '../' : './';
@@ -79,6 +91,7 @@ async function buildVariant(variant) {
       .replace(/<title>[^<]+<\/title>/, `<title>${route.title}</title>`)
       .replace(/(<meta name="description" content=")[^"]+(".*)/, `$1${variant.description}$2${route.noindex ? '\n  <meta name="robots" content="noindex, nofollow">' : ''}`)
       .replace('href="/assets/style.css"', `href="${base}assets/style.css"${variant.id === 'visa' ? `>\n  <link rel="stylesheet" href="${base}assets/visa.css"` : ''}`)
+      .replace('<link rel="stylesheet" href="/assets/portfolio.css">', variant.id === 'portfolio' ? `<link rel="stylesheet" href="${base}assets/portfolio.css">` : '')
       .replace('src="/assets/app.js"', `src="${base}assets/${variant.app}"`);
     const outlet = join(folder, route.path);
     await mkdir(outlet, { recursive: true });

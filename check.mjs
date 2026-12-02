@@ -11,7 +11,7 @@ const request = (path, headers, body) => worker.fetch(new Request(origin + path,
   ...(body ? { body: JSON.stringify(body) } : {}),
 }), env);
 
-for (const path of ['/', '/?lang=ru', '/publications/', '/studio/?lang=ru&tab=visa', '/assets/portrait.jpg', '/assets/style.css', '/assets/app.js', '/assets/content.js', '/assets/studio.js']) {
+for (const path of ['/', '/?lang=ru', '/publications/', '/studio/?lang=ru&tab=visa', '/assets/portrait.jpg', '/assets/style.css', '/assets/app.js', '/assets/content.js', '/assets/studio.js', '/assets/portfolio.css', '/assets/portfolio.js', '/assets/portfolio-home.js', '/portfolio-content.json']) {
   const response = await request(path);
   assert.equal(response.status, 200, path);
   assert((await response.arrayBuffer()).byteLength > 0, path);

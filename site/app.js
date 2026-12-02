@@ -1,4 +1,6 @@
-import { categories, experience, links, projects, profile, skills, githubStats, studcampCertificates, publication, visaGroups } from './content.js';
+import { links, studcampCertificates, publication, visaGroups } from './content.js';
+import { loadPortfolio, readPortfolioDraft } from './portfolio.js';
+import { renderHome } from './portfolio-home.js';
 
 const page = document.body.dataset.page;
 const pages = document.body.dataset.site === 'portfolio';
@@ -8,10 +10,13 @@ const query = new URLSearchParams(location.search);
 const lang = query.get('lang') === 'ru' ? 'ru' : 'en';
 const tr = (en, ru) => lang === 'ru' ? ru : en;
 const pick = value => typeof value === 'object' ? value[lang] : value;
-const name = tr('Chulpan Valiullina', 'Чулпан Валиуллина');
+let published = null;
+try { published = await loadPortfolio(base); }
+catch { /* The publications page can still load independently. */ }
+const content = query.get('preview') === '1' ? readPortfolioDraft(base) ?? published : published;
+const name = content ? pick(content.profile.name) : tr('Chulpan Valiullina', 'Чулпан Валиуллина');
 const url = (path, hash = '') => `${base}${path.replace(/^\//, '')}${lang === 'ru' ? '?lang=ru' : ''}${hash}`;
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
-const tags = items => `<ul class="tags">${items.map(item => `<li>${esc(item)}</li>`).join('')}</ul>`;
 const external = (href, label, css = '') => `<a class="${css}" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
 const validUrl = value => {
   try { const parsed = new URL(value); return ['https:', 'http:'].includes(parsed.protocol) ? parsed.href : ''; }
@@ -19,12 +24,12 @@ const validUrl = value => {
 };
 
 document.documentElement.lang = lang;
-document.title = `${page === 'publications' ? tr('Publications', 'Публикации') + ' · ' : page === 'studio' ? tr('Workspace', 'Рабочий кабинет') + ' · ' : ''}${name} ${page === 'home' ? '— ' + tr('AI engineering & data analytics', 'AI-разработка и аналитика данных') : ''}`.trim();
+document.title = `${page === 'publications' ? tr('Publications', 'Публикации') + ' · ' : page === 'studio' ? tr('Workspace', 'Рабочий кабинет') + ' · ' : ''}${name} ${page === 'home' ? '— ' + (content ? pick(content.profile.role) : tr('Applied machine learning', 'Прикладное машинное обучение')) : ''}`.trim();
 
 function header() {
   return `<a class="skip" href="#main">${tr('Skip to main content', 'К основному содержанию')}</a>
     <header class="top"><div class="wrap top-inner">
-      <a class="brand" href="${url('/')}"><span class="brand-icon" aria-hidden="true">✳</span><span>${name}</span></a>
+      <a class="brand" href="${url('/')}"><span class="brand-icon" aria-hidden="true">✳</span><span>${esc(name)}</span></a>
       <nav aria-label="${tr('Main navigation', 'Навигация по сайту')}">
         <a href="${url('/', '#work')}">${tr('Projects', 'Проекты')}</a><a href="${url('/', '#experience')}">${tr('Experience', 'Опыт')}</a>
         <a href="${url('/', '#education')}">${tr('Education', 'Образование')}</a>
@@ -35,111 +40,12 @@ function header() {
 }
 
 function footer() {
-  return `<footer class="footer"><div class="wrap footer-inner"><span>© 2026 ${name}</span><div class="footer-links">${external(links.linkedin, 'LinkedIn')}${external(links.github, 'GitHub')}${external(links.scholar, 'Google Scholar')}<a href="${url(pages ? '/editor/' : '/studio/')}">${pages ? tr('Publication editor', 'Редактор публикаций') : tr('Owner workspace', 'Кабинет владельца')}</a></div></div></footer>`;
-}
-
-const title = (id, heading, copy = '') => `<div class="section-heading"><h2 id="${id}">${heading}</h2>${copy ? `<p>${copy}</p>` : ''}</div>`;
-
-
-function contactLinks() {
-  return [
-    `<a href="mailto:${esc(profile.email)}">${esc(profile.email)}</a>`,
-    `<a href="tel:${esc(profile.phone)}">${esc(profile.phoneLabel)}</a>`,
-    external(profile.telegram, 'Telegram'),
-    external(links.linkedin, 'LinkedIn'),
-    external(links.github, 'GitHub'),
-    ...(profile.vk ? [external(profile.vk, 'ВКонтакте')] : []),
-  ].join('');
-}
-
-function profileOverview() {
-  const metrics = [
-    [githubStats.publicRepos, tr('public repositories', 'публичных репозиториев')],
-    [githubStats.sourceRepos, tr('non-fork repositories', 'репозитория без форка')],
-    [githubStats.followers, tr('followers', 'подписчиков')],
-    [githubStats.stars, tr('repository stars', 'звезды в репозиториях')],
-  ];
-  const dateFormat = new Intl.DateTimeFormat(lang === 'ru' ? 'ru-RU' : 'en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
-  const checked = dateFormat.format(new Date(githubStats.checked));
-  return `<section class="wrap profile-overview" id="overview" aria-labelledby="hero-title">
-    <div class="profile-identity">
-      <img class="portrait" src="${base}assets/portrait.jpg" width="960" height="1280" fetchpriority="high" alt="${tr('Chulpan Valiullina at her Innopolis University graduation', 'Чулпан Валиуллина на выпускном Университета Иннополис')}">
-      <div class="profile-name">
-        <p class="profile-role">${tr('AI / ML engineering · Data analytics', 'AI / ML-разработка · Аналитика данных')}</p>
-        <h1 id="hero-title">${name}</h1>
-        <p class="profile-summary">${tr('I evaluate LLMs, build Python services and analyse product experiments.', 'Оцениваю LLM, разрабатываю сервисы на Python и анализирую продуктовые эксперименты.')}</p>
-      </div>
-      <div class="profile-details">
-        <nav class="contact-links" id="contacts" aria-label="${tr('Contact links', 'Контакты')}">${contactLinks()}</nav>
-        <p class="languages"><strong>${tr('Languages', 'Языки')}</strong> ${profile.languages.map(pick).join(' · ')}</p>
-        <div class="proof-links">
-          <a href="#experience">${tr('T-Bank · MWS AI', 'Т-Банк · MWS AI')}</a>
-          <a href="#education">${tr('Innopolis University', 'Университет Иннополис')}</a>
-          <a href="${url('/publications/')}">Springer · AINA 2026</a>
-        </div>
-      </div>
-    </div>
-    <aside class="github-overview" aria-labelledby="github-heading">
-      <div class="github-heading"><h2 id="github-heading">GitHub</h2>${external(links.github, '@Chehmet')}</div>
-      <dl class="github-metrics">${metrics.map(([count, label]) => `<div><dt>${label}</dt><dd>${count}</dd></div>`).join('')}</dl>
-      <p class="github-meta">${githubStats.languages.join(' · ')}<br><time datetime="${githubStats.checked}">${checked}</time></p>
-    </aside>
-    <div class="skill-overview" aria-label="${tr('Key skills', 'Ключевые навыки')}">
-      ${skills.map(skill => `<details><summary><strong>${pick(skill.name)}</strong><span>${pick(skill.summary)}</span></summary><p>${pick(skill.detail)}</p></details>`).join('')}
-    </div>
-    <nav class="profile-featured" aria-label="${tr('Featured projects', 'Ключевые проекты')}">
-      <strong>${tr('Featured projects', 'Ключевые проекты')}</strong>
-      <a href="#project-rag">RAG · Quran Chat Assistant</a>
-      <a href="#project-payments">${tr('Product analytics · A/B test', 'Продуктовая аналитика · A/B-тест')}</a>
-      <a href="#project-language">NLP · Springer</a>
-    </nav>
-  </section>`;
-}
-
-function projectCard(project) {
-  const source = project.source ? pick(project.source) : 'GitHub';
-  const result = project.id === 'payments' ? `<p class="case-result">${tr('+14.75 pp in conversion · case dataset', '+14,75 п. п. к конверсии · данные кейса')}</p>` : '';
-  return `<article class="project" id="project-${project.id}" data-categories="${project.category.join(' ')}">
-    <div class="project-content">
-      <p class="eyebrow">${pick(project.type)}</p><h3>${pick(project.name)}</h3>
-      <p>${pick(project.summary)}</p>${result}${tags(project.tools)}
-      <details><summary>${tr('Methods and contribution', 'Методы и личный вклад')}</summary><p>${pick(project.detail)}</p></details>
-      ${project.url ? external(project.url, source, 'text-link') : ''}
-    </div>
-  </article>`;
+  return `<footer class="footer"><div class="wrap footer-inner"><span>© 2026 ${esc(name)}</span><div class="footer-links">${external(links.linkedin, 'LinkedIn')}${external(links.github, 'GitHub')}${external(links.scholar, 'Google Scholar')}<a href="${url(pages ? '/editor/' : '/studio/')}">${pages ? tr('Publication editor', 'Редактор публикаций') : tr('Owner workspace', 'Кабинет владельца')}</a></div></div></footer>`;
 }
 
 function home() {
-  return `<main id="main">
-    ${profileOverview()}
-    <section class="wrap section" id="work" aria-labelledby="work-title">
-      ${title('work-title', tr('Projects', 'Проекты'))}
-      <div class="filter" aria-label="${tr('Filter projects by area', 'Фильтр проектов по направлению')}">${Object.entries(categories).map(([id, label]) => `<button data-filter="${id}" aria-pressed="${id === 'all'}">${pick(label)}</button>`).join('')}</div>
-      <div class="project-grid">${projects.map(projectCard).join('')}</div>
-    </section>
-    <section class="experience-shell" id="experience"><div class="wrap section experience-layout">
-      ${title('experience-title', tr('Experience', 'Опыт работы'))}
-      <div class="timeline" aria-labelledby="experience-title">${experience.map(item => `<article><div class="timeline-heading"><div><p class="eyebrow">${pick(item.role)}</p><h3>${pick(item.name)}</h3></div>${item.context ? `<span>${pick(item.context)}</span>` : ''}</div><p>${pick(item.text)}</p>${tags(item.tags)}</article>`).join('')}</div>
-    </div></section>
-    <section class="wrap section" id="education">
-      ${title('education-title', tr('Education & achievements', 'Образование и достижения'))}
-      <div class="education-grid">
-        <article class="education main-edu"><p class="eyebrow">${tr('DEGREES', 'ОБРАЗОВАНИЕ')}</p><h3>${tr('Innopolis University', 'Университет Иннополис')}</h3><dl><div><dt>${tr('Master’s studies', 'Магистратура')}</dt><dd>${tr('Data Analysis and Engineering', 'Анализ и инженерия данных')}</dd></div><div><dt>${tr('Bachelor’s degree', 'Бакалавриат')}</dt><dd>${tr('Computer Science and Computer Engineering, Data Analysis and Artificial Intelligence track', 'Информатика и вычислительная техника, профиль «Анализ данных и искусственный интеллект»')}</dd></div></dl></article>
-        <article class="education"><p class="eyebrow">${tr('UNIVERSITY COURSEWORK', 'УНИВЕРСИТЕТСКИЕ КУРСЫ')}</p><h3>${tr('Statistics & optimisation', 'Статистика и оптимизация')}</h3><ul class="plain"><li>Advanced Statistics</li><li>Statistical Techniques for Large Language Models</li><li>${tr('Optimisation: convexity, constraints and optimality conditions', 'Оптимизация: выпуклость, ограничения и условия оптимальности')}</li></ul></article>
-        <article class="education"><p class="eyebrow">${tr('INTENSIVE PROGRAMMES · 2025', 'ИНТЕНСИВЫ · 2025')}</p><h3>${tr('Yandex Studcamps', 'Студкемпы Яндекса')}</h3><ul class="plain studcamps"><li>Data Management <span>${external('https://github.com/Chehmet/StudcampITMO', tr('ITMO project', 'Проект ИТМО'))}</span></li><li>NLP <span>${external('https://github.com/Chehmet/StudcampNGU', tr('NSU project', 'Проект НГУ'))}</span></li><li>Generative AI & Robots</li></ul>${external('https://education.yandex.ru/projects/studcamp', tr('Yandex programme overview', 'Официальная страница Студкемпов'), 'text-link')}</article>
-        <article class="education"><p class="eyebrow">${tr('HACKATHONS & CERTIFICATES', 'ХАКАТОНЫ И СЕРТИФИКАТЫ')}</p><h3>${tr('Competition & training', 'Соревнования и обучение')}</h3><ul class="plain"><li><strong>${tr('3rd place', '3-е место')}</strong> · ${tr('Invian × Innopolis University Startup Studio Hackathon', 'хакатон «Инвиан» и Стартап-студии Университета Иннополис')}</li><li>${tr('MTS True Tech Hack · participant certificate, 2026', 'МТС True Tech Hack · сертификат участника, 2026')}</li><li>${tr('InnoGlobalHack and EESTech Challenge · participant certificates, 2024', 'InnoGlobalHack и EESTech Challenge · сертификаты участника, 2024')}</li><li>${tr('IT Purple Hack · participant certificate', 'IT Purple Hack · сертификат участника')}</li><li>${tr('Yandex Lyceum certificate · 2018–2020', 'Сертификат Яндекс Лицея · 2018–2020')}</li></ul></article>
-      </div>
-    </section>
-    <section class="wrap certificate-section" id="studcamp-certificates" aria-labelledby="studcamp-title">
-      ${title('studcamp-title', tr('Yandex Studcamp certificates', 'Сертификаты Студкемпов Яндекса'))}
-      <div class="certificate-grid">${studcampCertificates.map(item => {
-        const src = `${base}assets/${item.image}`;
-        const name = pick(item.name);
-        return `<article class="education certificate"><a class="certificate-image" href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="${esc(tr('Certificate of participation: ', 'Сертификат участника: ') + name)}" width="989" height="1400" loading="lazy"></a><div class="certificate-caption"><p>${esc(pick(item.school))}</p><h3>${esc(name)}</h3><p>№ ${item.number} · ${tr('72 hours', '72 часа')}</p>${external(item.verify, tr('Verify with Yandex', 'Проверить у Яндекса'), 'text-link')}</div></article>`;
-      }).join('')}</div>
-    </section>
-    <section class="wrap section publication-feature"><div><p class="eyebrow">Springer · AINA 2026</p><h2>${tr('Research', 'Исследования')}</h2><p>${tr('Eight linguistic markers for comparing human-written and LLM-generated text.', 'Восемь языковых маркеров для сравнения текстов людей и языковых моделей.')}</p></div><div class="publication-actions"><a class="button dark" href="${url('/publications/')}">${tr('Publications', 'Публикации')}</a>${external(links.scholar, 'Google Scholar', 'button light')}</div></section>
-  </main>`;
+  if (!content) return `<main id="main" class="wrap section"><p role="status">${tr('The portfolio could not load. Please refresh the page.', 'Не удалось загрузить портфолио. Обновите страницу.')}</p></main>`;
+  return renderHome(content, { base, lang, tr, pick, esc, studcampCertificates, linkTo: url });
 }
 
 const statuses = {
@@ -162,12 +68,12 @@ function articleCard(item) {
 }
 
 function publications() {
-  return `<main id="main"><section class="page-banner"><div class="wrap"><p class="eyebrow">${name}</p><h1>${tr('Publications', 'Публикации')}</h1><p>${tr('Research on language models and creativity, with room for preprints and working papers.', 'Исследования языковых моделей и креативности. Здесь также могут появляться препринты и рабочие статьи.')}</p>${external(links.scholar, 'Google Scholar', 'button outline')}</div></section><div class="wrap section papers" id="papers">${articleCard(publication)}</div></main>`;
+  return `<main id="main"><section class="page-banner"><div class="wrap"><p class="eyebrow">${esc(name)}</p><h1>${tr('Publications', 'Публикации')}</h1><p>${tr('Research on language models and creativity, with room for preprints and working papers.', 'Исследования языковых моделей и креативности. Здесь также могут появляться препринты и рабочие статьи.')}</p>${external(links.scholar, 'Google Scholar', 'button outline')}</div></section><div class="wrap section papers" id="papers">${articleCard(publication)}</div></main>`;
 }
 
 const workspaceTitle = pages ? tr('Publication editor', 'Редактор публикаций') : tr('Workspace', 'Рабочий кабинет');
 const workspaceSummary = pages ? '' : `<p>${tr('Publication editor and Global Talent checklist.', 'Редактор публикаций и чеклист Global Talent.')}</p>`;
-app.innerHTML = header() + (page === 'publications' ? publications() : page === 'studio' ? `<main id="main"><section class="page-banner"><div class="wrap"><p class="eyebrow">${name}</p><h1>${workspaceTitle}</h1>${workspaceSummary}</div></section><div class="wrap section" id="studio"></div></main>` : home()) + footer();
+app.innerHTML = header() + (page === 'publications' ? publications() : page === 'studio' ? `<main id="main"><section class="page-banner"><div class="wrap"><p class="eyebrow">${esc(name)}</p><h1>${workspaceTitle}</h1>${workspaceSummary}</div></section><div class="wrap section" id="studio"></div></main>` : home()) + footer();
 if (page === 'studio') document.title = `${workspaceTitle} · ${name}`;
 
 function preserveLanguageAnchors() {
@@ -182,13 +88,6 @@ function preserveLanguageAnchors() {
 preserveLanguageAnchors();
 window.addEventListener('hashchange', preserveLanguageAnchors);
 if (location.hash) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
-
-app.addEventListener('click', event => {
-  const button = event.target.closest('[data-filter]') || (event.target.closest('.profile-featured a') && app.querySelector('[data-filter="all"]'));
-  if (!button) return;
-  for (const filter of app.querySelectorAll('[data-filter]')) filter.setAttribute('aria-pressed', filter === button);
-  for (const card of app.querySelectorAll('[data-categories]')) card.hidden = button.dataset.filter !== 'all' && !card.dataset.categories.split(' ').includes(button.dataset.filter);
-});
 
 async function api(path, options) {
   if (pages) {
@@ -207,6 +106,19 @@ if (page === 'publications') {
   }).catch(() => {
     document.querySelector('#papers').insertAdjacentHTML('beforeend', `<p class="notice">${tr('Additional publications are temporarily unavailable.', 'Дополнительные публикации временно недоступны.')}</p>`);
   });
+}
+
+if (page === 'studio' && document.body.dataset.site === 'portfolio') {
+  const panel = document.createElement('section');
+  panel.className = 'wrap section portfolio-editor-wrap';
+  panel.id = 'portfolio-home';
+  document.querySelector('#studio').before(panel);
+  if (published) {
+    const { setupPortfolioEditor } = await import('./portfolio-editor.js');
+    setupPortfolioEditor(panel, { published, base, lang, tr, pick, previewHref: `${base}?preview=1${lang === 'ru' ? '&lang=ru' : ''}` });
+  } else {
+    panel.textContent = tr('The portfolio editor could not load its content.', 'Не удалось загрузить содержание для редактора портфолио.');
+  }
 }
 
 if (page === 'studio') {

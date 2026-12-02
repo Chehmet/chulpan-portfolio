@@ -1,0 +1,491 @@
+{
+  "profile": {
+    "name": {
+      "en": "Chulpan Valiullina",
+      "ru": "Чулпан Валиуллина"
+    },
+    "role": {
+      "en": "Applied machine learning · LLM evaluation",
+      "ru": "Прикладное машинное обучение · оценка LLM"
+    },
+    "summary": {
+      "en": "I evaluate language models, analyse their errors and write automated checks for AI agents.",
+      "ru": "Оцениваю языковые модели, разбираю их ошибки и пишу автоматические проверки для AI-агентов."
+    },
+    "skills": {
+      "en": "Python · SQL · NLP · Statistics · A/B testing",
+      "ru": "Python · SQL · NLP · статистика · A/B-тестирование"
+    },
+    "languages": {
+      "en": "Russian · English · Tatar · Turkish",
+      "ru": "Русский · английский · татарский · турецкий"
+    },
+    "portrait": "assets/portrait.jpg",
+    "contacts": [
+      {
+        "label": {
+          "en": "Email",
+          "ru": "Почта"
+        },
+        "href": "mailto:chulpanvaliullina@bk.ru"
+      },
+      {
+        "label": {
+          "en": "Telegram",
+          "ru": "Telegram"
+        },
+        "href": "https://t.me/Chehmet"
+      },
+      {
+        "label": {
+          "en": "LinkedIn",
+          "ru": "LinkedIn"
+        },
+        "href": "https://www.linkedin.com/in/chulpan-valiullina-071aa3300/"
+      },
+      {
+        "label": {
+          "en": "GitHub",
+          "ru": "GitHub"
+        },
+        "href": "https://github.com/Chehmet"
+      },
+      {
+        "label": {
+          "en": "Phone",
+          "ru": "Телефон"
+        },
+        "href": "tel:+79178907008"
+      }
+    ]
+  },
+  "education": {
+    "university": {
+      "en": "Innopolis University",
+      "ru": "Университет Иннополис"
+    },
+    "masters": {
+      "en": "Master’s in progress · Data Analysis and Engineering",
+      "ru": "Сейчас в магистратуре · Анализ и инженерия данных"
+    },
+    "bachelor": {
+      "en": "Bachelor’s degree · Computer Science and Computer Engineering",
+      "ru": "Бакалавриат · Информатика и вычислительная техника"
+    }
+  },
+  "featured": [
+    {
+      "id": "top-paper",
+      "title": {
+        "en": "Comparing human and LLM writing",
+        "ru": "Как отличаются тексты людей и LLM"
+      },
+      "summary": {
+        "en": "Co-authored a study that measures eight markers of linguistic creativity across text genres.",
+        "ru": "В соавторстве измерила восемь маркеров языковой креативности в текстах разных жанров."
+      },
+      "context": {
+        "en": "Springer · AINA 2026",
+        "ru": "Springer · AINA 2026"
+      },
+      "links": [
+        {
+          "label": {
+            "en": "Read the publication",
+            "ru": "Открыть публикацию"
+          },
+          "href": "https://link.springer.com/chapter/10.1007/978-3-032-23286-1_7"
+        }
+      ]
+    },
+    {
+      "id": "top-work",
+      "title": {
+        "en": "LLM and AI agent evaluation",
+        "ru": "Оценка LLM и AI-агентов"
+      },
+      "summary": {
+        "en": "Evaluated model answers and tested whether rephrased requests triggered the intended agent workflow.",
+        "ru": "Оценивала ответы моделей и проверяла, запускают ли разные формулировки нужный сценарий агента."
+      },
+      "context": {
+        "en": "MWS AI · T-Bank",
+        "ru": "MWS AI · Т-Банк"
+      },
+      "links": [
+        {
+          "label": {
+            "en": "View work experience",
+            "ru": "Посмотреть опыт работы"
+          },
+          "href": "#experience"
+        }
+      ]
+    },
+    {
+      "id": "top-studcamp",
+      "title": {
+        "en": "Three models on the same input",
+        "ru": "Три модели на одном тексте"
+      },
+      "summary": {
+        "en": "Built a Streamlit demo for a team project on detecting personal data in logs.",
+        "ru": "Сделала демо на Streamlit для командного проекта по поиску персональных данных в логах."
+      },
+      "context": {
+        "en": "Yandex Studcamp · Novosibirsk State University",
+        "ru": "Студкемп Яндекса · НГУ"
+      },
+      "links": [
+        {
+          "label": {
+            "en": "View my commit",
+            "ru": "Посмотреть мой коммит"
+          },
+          "href": "https://github.com/Chehmet/StudcampNGU/commit/512da576bc2339642e0d252ed7743de98a100019"
+        }
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "id": "mws",
+      "title": {
+        "en": "MWS AI",
+        "ru": "MWS AI"
+      },
+      "summary": {
+        "en": "Compared LLM responses in offline and online evaluations, then investigated recurring model errors.",
+        "ru": "Сравнивала ответы LLM при офлайн- и онлайн-оценке, разбирала повторяющиеся ошибки модели."
+      },
+      "links": []
+    },
+    {
+      "id": "tbank",
+      "title": {
+        "en": "T-Bank",
+        "ru": "Т-Банк"
+      },
+      "summary": {
+        "en": "Wrote automated checks for an internal AI agent to test whether different phrasings triggered the intended workflow.",
+        "ru": "Писала автоматические проверки AI-агента, чтобы выяснить, запускают ли разные формулировки нужный сценарий."
+      },
+      "links": []
+    }
+  ],
+  "research": [
+    {
+      "id": "springer",
+      "title": {
+        "en": "Profiling cognitive-linguistic markers across genres",
+        "ru": "Когнитивно-лингвистические маркеры в текстах разных жанров"
+      },
+      "summary": {
+        "en": "We measured eight markers of linguistic creativity to compare writing styles across human and LLM-generated text.",
+        "ru": "Мы измерили восемь маркеров языковой креативности и сравнили стили текстов людей и языковых моделей."
+      },
+      "context": {
+        "en": "Springer · AINA 2026",
+        "ru": "Springer · AINA 2026"
+      },
+      "links": [
+        {
+          "label": {
+            "en": "Read publication",
+            "ru": "Публикация"
+          },
+          "href": "https://link.springer.com/chapter/10.1007/978-3-032-23286-1_7"
+        },
+        {
+          "label": {
+            "en": "Google Scholar",
+            "ru": "Google Scholar"
+          },
+          "href": "https://scholar.google.com/citations?user=DrgQHDQAAAAJ&hl=en"
+        }
+      ]
+    }
+  ],
+  "benchmark": {
+    "title": {
+      "en": "Accuracy on two citation networks",
+      "ru": "Точность на двух сетях цитирования"
+    },
+    "summary": {
+      "en": "In this run, GCN led by 2.5 pp on Cora. GAT led by 0.6 pp on CiteSeer.",
+      "ru": "В этом прогоне GCN показала результат на 2,5 п. п. выше на Cora, а GAT — на 0,6 п. п. выше на CiteSeer."
+    },
+    "results": [
+      {
+        "label": "Cora · GCN",
+        "accuracy": 79.7
+      },
+      {
+        "label": "Cora · GAT",
+        "accuracy": 77.2
+      },
+      {
+        "label": "CiteSeer · GCN",
+        "accuracy": 68.3
+      },
+      {
+        "label": "CiteSeer · GAT",
+        "accuracy": 68.9
+      }
+    ],
+    "links": [
+      {
+        "label": {
+          "en": "Team comparison notebook",
+          "ru": "Ноутбук команды"
+        },
+        "href": "https://github.com/Chehmet/citation_network/blob/main/comparison.ipynb"
+      },
+      {
+        "label": {
+          "en": "My visualisation commit",
+          "ru": "Мой коммит с графиками"
+        },
+        "href": "https://github.com/Chehmet/citation_network/commit/e2272d29efa015cad03d5ada98857cb87f6ebee0"
+      }
+    ]
+  },
+  "teamProjects": [
+    {
+      "id": "nsu",
+      "title": {
+        "en": "Detecting personal data in logs",
+        "ru": "Поиск персональных данных в логах"
+      },
+      "summary": {
+        "en": "Built the Streamlit interface for trying three token-classification models on the same text.",
+        "ru": "Сделала интерфейс в Streamlit, где можно проверить три модели классификации токенов на одном тексте."
+      },
+      "context": {
+        "en": "Yandex Studcamp · Novosibirsk State University",
+        "ru": "Студкемп Яндекса · НГУ"
+      },
+      "date": "2025-07-24",
+      "links": [
+        {
+          "label": {
+            "en": "Team repository",
+            "ru": "Код команды"
+          },
+          "href": "https://github.com/Chehmet/StudcampNGU"
+        },
+        {
+          "label": {
+            "en": "My contribution",
+            "ru": "Мой коммит"
+          },
+          "href": "https://github.com/Chehmet/StudcampNGU/commit/512da576bc2339642e0d252ed7743de98a100019"
+        }
+      ]
+    },
+    {
+      "id": "itmo",
+      "title": {
+        "en": "Car market dashboard",
+        "ru": "Дашборд авторынка"
+      },
+      "summary": {
+        "en": "Prepared CSV datasets for DataLens and worked on the charts for the team’s dashboard.",
+        "ru": "Подготовила CSV-выгрузки для DataLens и работала над графиками для командного дашборда."
+      },
+      "context": {
+        "en": "Yandex Studcamp · ITMO University",
+        "ru": "Студкемп Яндекса · ИТМО"
+      },
+      "date": "2025-07-10",
+      "links": [
+        {
+          "label": {
+            "en": "Team repository",
+            "ru": "Код команды"
+          },
+          "href": "https://github.com/Chehmet/StudcampITMO"
+        },
+        {
+          "label": {
+            "en": "My contribution",
+            "ru": "Мой коммит"
+          },
+          "href": "https://github.com/Chehmet/StudcampITMO/commit/7d9d431111474010f624e26e6db717b2d917c39e"
+        }
+      ]
+    },
+    {
+      "id": "flights",
+      "title": {
+        "en": "US flight cancellation analysis",
+        "ru": "Анализ отмен рейсов в США"
+      },
+      "summary": {
+        "en": "Wrote HiveQL queries for charts and prepared slices by cancellation reason and time.",
+        "ru": "Написала запросы HiveQL для графиков и подготовила срезы по времени и причинам отмен."
+      },
+      "context": {
+        "en": "Innopolis University · Big Data course",
+        "ru": "Университет Иннополис · курс Big Data"
+      },
+      "date": "2025-05-07",
+      "links": [
+        {
+          "label": {
+            "en": "Team repository",
+            "ru": "Код команды"
+          },
+          "href": "https://github.com/Nazgulitos/BigData-project"
+        },
+        {
+          "label": {
+            "en": "Charts",
+            "ru": "Графики"
+          },
+          "href": "https://github.com/Chehmet/FlightCancellationPrediction/tree/main/output"
+        },
+        {
+          "label": {
+            "en": "My contribution",
+            "ru": "Мой коммит"
+          },
+          "href": "https://github.com/Chehmet/FlightCancellationPrediction/commit/92200f9d3c94f4b9b575af5f3ddc1f2b366c4089"
+        }
+      ]
+    },
+    {
+      "id": "covid",
+      "title": {
+        "en": "COVID-19 data on a 3D globe",
+        "ru": "Данные COVID-19 на 3D-глобусе"
+      },
+      "summary": {
+        "en": "Added charts by date, time controls and details shown when a point is selected.",
+        "ru": "Добавила графики по дням, шкалу дат и сведения, которые открываются при выборе точки на карте."
+      },
+      "date": "2025-03-04",
+      "links": [
+        {
+          "label": {
+            "en": "Screenshots and code",
+            "ru": "Скриншоты и код"
+          },
+          "href": "https://github.com/Chehmet/dvw_covid_map"
+        },
+        {
+          "label": {
+            "en": "My contribution",
+            "ru": "Мой коммит"
+          },
+          "href": "https://github.com/Chehmet/dvw_covid_map/commit/b7b2056073c250fb986a1f3ba448c0c4353ecf11"
+        }
+      ]
+    },
+    {
+      "id": "scoreworker",
+      "title": {
+        "en": "ScoreWorker",
+        "ru": "ScoreWorker"
+      },
+      "summary": {
+        "en": "Contributed to analysis of employee feedback data and documented the summary generator.",
+        "ru": "Работала с анализом данных об отзывах сотрудников и документировала генератор сводок."
+      },
+      "date": "2024-11-11",
+      "links": [
+        {
+          "label": {
+            "en": "Demo materials and code",
+            "ru": "Демо и код"
+          },
+          "href": "https://github.com/Chehmet/ML_Feedback_Analyzer"
+        },
+        {
+          "label": {
+            "en": "My contribution",
+            "ru": "Мой коммит"
+          },
+          "href": "https://github.com/Chehmet/ML_Feedback_Analyzer/commit/6dcfd8d1d660ec1b64d0f0150031690fe59782f6"
+        }
+      ]
+    }
+  ],
+  "personalProjects": [
+    {
+      "id": "learning",
+      "title": {
+        "en": "The Book and the Path",
+        "ru": "Книга и путь"
+      },
+      "summary": {
+        "en": "Bringing Sira, Asma and the Quran into one place for reading, revision and source-based learning.",
+        "ru": "Объединяю «Сиру», Asma и Коран на одной платформе для чтения, повторения материала и работы с источниками."
+      },
+      "context": {
+        "en": "Bilingual learning platform · in development",
+        "ru": "Двуязычная учебная платформа · в разработке"
+      },
+      "links": [],
+      "modules": [
+        {
+          "title": {
+            "en": "Sira",
+            "ru": "Сира"
+          },
+          "summary": {
+            "en": "Parallel reading, chapter quizzes and games with friends.",
+            "ru": "Параллельное чтение, квизы по главам и игры с друзьями."
+          },
+          "links": [
+            {
+              "label": {
+                "en": "Open Sira",
+                "ru": "Демо «Сиры»"
+              },
+              "href": "https://chehmet.github.io/sira/"
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Asma",
+            "ru": "Asma"
+          },
+          "summary": {
+            "en": "Flashcards and quizzes for learning the 99 names.",
+            "ru": "Карточки и квизы для изучения 99 имён."
+          },
+          "links": [
+            {
+              "label": {
+                "en": "Open Asma",
+                "ru": "Демо Asma"
+              },
+              "href": "https://chehmet.github.io/AllahNames/"
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Quran",
+            "ru": "Коран"
+          },
+          "summary": {
+            "en": "Retrieves relevant passages with FAISS to ground answers.",
+            "ru": "Ассистент находит отрывки через FAISS и использует их в ответе."
+          },
+          "links": [
+            {
+              "label": {
+                "en": "See example answers",
+                "ru": "Примеры ответов"
+              },
+              "href": "https://github.com/Chehmet/Quran_chat_assistant/tree/main/example"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
